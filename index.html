@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Tập Đại Số Quan Hệ — Ôn Tập CSDL SC6206 (Câu 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed-height Top Chrome -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Πσ</span>
+        <div class="brand-text">
+          <h1 class="brand-title">Luyện tập ĐSQH · Câu 1</h1>
+          <span class="brand-sub">Ôn tập CSDL SC6206</span>
+        </div>
+      </div>
+
+      <nav class="set-tabs" id="set-tabs" aria-label="Chọn bộ đề bài"></nav>
+
+      <div class="topbar-actions">
+        <div class="score-pill" id="score-pill" title="Tổng điểm ước tính cho bộ đề hiện tại (0.5đ / ý)">
+          <span class="score-dot" aria-hidden="true"></span>
+          <span id="score-text" class="mono-num">0.0 / 3.0đ</span>
+        </div>
+
+        <button
+          type="button"
+          class="chrome-btn timer-btn"
+          id="timer-btn"
+          title="Bấm để bắt đầu / tạm dừng đồng hồ thi thử 15 phút (nhấp đúp để đặt lại)"
+        >
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 7.5V11L12.5 12.5M8 2.5H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span id="timer-display" class="mono-num">15:00</span>
+        </button>
+
+        <button type="button" class="chrome-btn" id="btn-inspect-data" title="Xem bảng dữ liệu mẫu dùng để chạy thử biểu thức">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2.5 8H17.5M8 8V16.5" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="hide-sm">Dữ liệu mẫu</span>
+        </button>
+
+        <button type="button" class="chrome-btn" id="btn-export-all" title="Sao chép toàn bộ bài làm của bộ đề hiện tại">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7 5.5H5.5A2 2 0 0 0 3.5 7.5V15A2 2 0 0 0 5.5 17H13A2 2 0 0 0 15 15V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 10L16.5 3.5M12 3.5H16.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="hide-sm">Xuất bài</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Studio -->
+  <main class="workspace" id="workspace">
+    <!-- LEFT COLUMN: Schema Buttons & Problem List -->
+    <aside class="panel-left" aria-label="Lược đồ bảng và danh sách câu hỏi">
+      <!-- Schema & Clickable Attributes Palette -->
+      <section class="card schema-card" aria-labelledby="schema-heading">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow" id="schema-db-label">CSDL: QLHT</div>
+            <h2 class="card-title" id="schema-heading">Bảng &amp; Thuộc tính (Bấm để chèn)</h2>
+          </div>
+          <label class="mini-toggle" title="Bật để chèn dạng TenBang.TenCot (VD: SV.MaSV) khi cần phân biệt cột trùng tên">
+            <input type="checkbox" id="toggle-qualify" />
+            <span>Kèm tên bảng</span>
+          </label>
+        </div>
+
+        <!-- Custom Schema Builder (visible only in Custom / Tự do mode) -->
+        <div id="custom-schema-panel" class="custom-schema-panel hidden">
+          <p class="custom-help">
+            Nhập mỗi bảng trên 1 dòng theo dạng <code>TENBANG(KhoaChinh*, ThuocTinh2, ThuocTinh3)</code> — thêm dấu <code>*</code> sau thuộc tính khóa chính.
+          </p>
+          <textarea
+            id="custom-schema-input"
+            class="custom-textarea"
+            rows="4"
+            spellcheck="false"
+            aria-label="Định nghĩa lược đồ bảng tự do"
+          ></textarea>
+          <div class="custom-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-apply-custom-schema">Cập nhật nút bảng &amp; thuộc tính</button>
+          </div>
+        </div>
+
+        <div id="schema-tables" class="schema-tables"></div>
+      </section>
+
+      <!-- Problem List (a - f) -->
+      <section class="card questions-card" aria-labelledby="questions-heading">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow" id="set-subtitle-eyebrow">Đề mẫu · 6 ý</div>
+            <h2 class="card-title" id="questions-heading">Danh sách câu hỏi Câu 1</h2>
+          </div>
+          <button type="button" class="btn-ghost-xs" id="btn-reset-set" title="Xóa toàn bộ bài làm của đề này để làm lại từ đầu">
+            Làm lại đề
+          </button>
+        </div>
+
+        <!-- Custom Prompt Editor (visible only in Custom mode) -->
+        <div id="custom-prompt-panel" class="custom-prompt-panel hidden">
+          <label class="field-label" for="custom-prompt-input">Nội dung đề bài bạn muốn luyện:</label>
+          <textarea
+            id="custom-prompt-input"
+            class="custom-textarea"
+            rows="2"
+            placeholder="VD: Lấy ra tên nhân viên có lương trên 15 triệu thuộc phòng Kỹ thuật..."
+          ></textarea>
+          <label class="field-label" for="custom-values-input">Giá trị nhanh (cách nhau bằng dấu phẩy):</label>
+          <input
+            type="text"
+            id="custom-values-input"
+            class="custom-input"
+            placeholder="VD: 'Kỹ thuật', 15000000"
+          />
+        </div>
+
+        <ol id="question-list" class="question-list"></ol>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN: Active Question, Live Math Stage, Editor, Full Symbol Keypad, Results -->
+    <section class="panel-right" aria-label="Khu vực soạn thảo và kiểm tra biểu thức">
+      <!-- Active Question Prompt & Quick Values -->
+      <article class="card prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-badges">
+            <span class="q-badge" id="active-q-badge">Câu 1 · Ý a</span>
+            <span class="cat-badge" id="active-q-cat">Ý 1 · 1 bảng, 1 ĐK</span>
+            <span class="pts-badge mono-num" id="active-q-pts">0.5đ</span>
+          </div>
+          <div class="q-nav">
+            <button type="button" class="btn-icon" id="btn-prev-q" title="Câu trước (Alt+←)" aria-label="Câu trước">←</button>
+            <button type="button" class="btn-icon" id="btn-next-q" title="Câu tiếp theo (Alt+→)" aria-label="Câu tiếp theo">→</button>
+          </div>
+        </div>
+
+        <p class="prompt-text" id="active-q-prompt"></p>
+
+        <div class="prompt-footer">
+          <div class="quick-values-wrap" id="quick-values-wrap">
+            <span class="quick-label">Giá trị trong đề:</span>
+            <div class="quick-values" id="quick-values"></div>
+          </div>
+
+          <div class="study-controls" id="study-controls">
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-hint">Gợi ý (0/3)</button>
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-solution">Xem đáp án</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Hints & Solution Box -->
+        <div id="hint-drawer" class="study-drawer hidden"></div>
+        <div id="solution-drawer" class="study-drawer solution-drawer hidden"></div>
+      </article>
+
+      <!-- SIGNATURE ELEMENT: Live Academic Math Typeset Stage + Raw Editor -->
+      <section class="card formula-card" aria-label="Khung soạn thảo và hiển thị công thức toán học">
+        <div class="stage-header">
+          <div class="stage-label-group">
+            <span class="stage-label">Công thức hiển thị chuẩn tài liệu</span>
+            <span class="syntax-pill" id="live-syntax-pill">Sẵn sàng</span>
+          </div>
+          <div class="stage-copy-group">
+            <button type="button" class="btn-ghost-xs" id="btn-copy-raw" title="Sao chép biểu thức dạng văn bản">Copy</button>
+            <button type="button" class="btn-ghost-xs" id="btn-copy-latex" title="Sao chép mã LaTeX để dán vào Word / Overleaf">Copy LaTeX</button>
+          </div>
+        </div>
+
+        <!-- Live Rendered Math Box -->
+        <div class="math-stage" id="math-stage" aria-live="polite"></div>
+
+        <!-- Synchronized Editable Formula Input -->
+        <div class="editor-wrap">
+          <textarea
+            id="expr-input"
+            class="expr-input"
+            rows="2"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Bấm nút Π, σ, *, ÷, bảng & thuộc tính bên dưới hoặc gõ trực tiếp... (VD: Π_{Ho, Ten}(σ_{TenLop = 'CNTT1'}(SV)))"
+            aria-label="Ô nhập biểu thức đại số quan hệ"
+          ></textarea>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="editor-toolbar">
+          <div class="toolbar-left">
+            <button type="button" class="btn btn-primary" id="btn-run">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6.5 4.8a.75.75 0 0 1 1.13-.65l8.2 5.2a.75.75 0 0 1 0 1.27l-8.2 5.2A.75.75 0 0 1 6.5 15.17V4.8Z"/>
+              </svg>
+              <span>Chạy thử &amp; Kiểm tra</span>
+              <kbd class="kbd">Ctrl+↵</kbd>
+            </button>
+
+            <button type="button" class="btn btn-outline" id="btn-jump-slot" title="Nhảy con trỏ đến ô trống {} hoặc () tiếp theo (phím Tab)">
+              Ô kế tiếp <kbd class="kbd-light">Tab</kbd>
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="mini-toggle" title="Tự động điền khung Π_{}() và đưa con trỏ vào chỉ số dưới khi bấm nút phép toán">
+              <input type="checkbox" id="toggle-auto-template" checked />
+              <span>Tự tạo khung</span>
+            </label>
+            <button type="button" class="btn-icon-text" id="btn-undo" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button>
+            <button type="button" class="btn-icon-text" id="btn-backspace" title="Xóa ký tự trước con trỏ">⌫ Xóa</button>
+            <button type="button" class="btn-icon-text danger-text" id="btn-clear" title="Xóa toàn bộ biểu thức">Xóa hết</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTION & SEMANTIC GRADING RESULT PANEL (right below formula for instant side-by-side review) -->
+      <section class="card result-card hidden" id="result-card" aria-live="polite">
+        <div class="result-banner" id="result-banner"></div>
+        <div class="result-body" id="result-body"></div>
+      </section>
+
+      <!-- FULL SYMBOL KEYPAD -->
+      <section class="card keypad-card" aria-label="Bàn phím đầy đủ các ký hiệu Đại số quan hệ">
+        <div id="keypad-groups" class="keypad-groups"></div>
+
+        <!-- Quick 6-type Templates Bar -->
+        <div class="templates-section">
+          <div class="keypad-group-head">
+            <span class="keypad-group-title">Mẫu khung nhanh theo 6 dạng Câu 1</span>
+            <span class="keypad-group-hint">Bấm để chèn khung chuẩn · nhấn Tab để điền lần lượt từng ô</span>
+          </div>
+          <div id="quick-templates" class="template-chips"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modal: Sample Data Inspector -->
+  <div class="modal-backdrop hidden" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow" id="data-modal-eyebrow">Thể hiện dữ liệu kiểm thử</div>
+          <h2 class="modal-title" id="data-modal-title">Dữ liệu mẫu các bảng</h2>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="data-modal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="data-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Export Full Answer Sheet -->
+  <div class="modal-backdrop hidden" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">Tổng hợp câu trả lời</div>
+          <h2 class="modal-title" id="export-modal-title">Xuất toàn bộ bài làm</h2>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="export-modal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-tabs">
+          <button type="button" class="btn btn-sm btn-primary" id="export-mode-text">Dạng văn bản chuẩn</button>
+          <button type="button" class="btn btn-sm btn-subtle" id="export-mode-latex">Dạng LaTeX</button>
+        </div>
+        <textarea id="export-output" class="export-textarea" rows="12" readonly></textarea>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-export">Sao chép toàn bộ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="evaluator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
